@@ -1,14 +1,47 @@
 #include <stdio.h> 
-extern unsigned int ham_dist;
+extern unsigned int total_sum;
+extern unsigned int array[]; 
 
-extern void hammer(void); 
+extern int add_ints(int); 
 
 int main()
-{hammer(); 
-    printf("Hamming Distance: ");
+{
+    //string fileName; 
+    printf("Enter the file name (with .txt)"); 
 
-    printf("%02X ", ham_dist); //ham[0x50]);
+    // Ask for user text file input
+    //then try and open that file
+    FILE* filePtr; 
+    filePtr = fopen("integers.txt", "r"); 
+
+    if (filePtr == NULL) {
+        printf("File DNE"); 
+        return 0; 
+    }
+
+    int size; 
+    fscanf(filePtr, "%d", &size); 
     
-    printf("\n"); 
+    printf("Size: %d\n", size);
+    int intArray[size]; 
+
+    for (int i = 0; i < size; i++) {
+        //read in all text array integers
+        fscanf(filePtr, "%d", &intArray[i]);
+    }
+
+    //Chuck integer array into c
+    for (int i = 0; i < size; i++) {
+        //printf("%d\n", intArray[i]);
+        array[i] = intArray[i]; 
+    }
+
+
+
+    int sumInt = add_ints(size); 
+    printf("Integer Total Sum: ");
+
+    printf("%d\n", sumInt); //total_sum[0x50]);
+ 
     return 0; 
 }
