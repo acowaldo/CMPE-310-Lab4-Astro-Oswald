@@ -17,16 +17,18 @@ add_ints:
     mov $0, %eax 
     xor %rbx, %rbx
 
+    mov %rdi, %rcx
+
     #mov array, %rbx #chuck array address to rbx
-    mov $0, %rcx #set up counter
+    #mov $0, %rcx #set up counter
 
     addition_loop: 
         add array(, %rbx, 4), %eax 
 
-        #inc %rbx
-        inc %rcx
-        cmp %rcx, %rdi 
-        jl addition_loop 
+        inc %rbx
+        dec %rcx
+        #cmp %rcx, %rdi 
+        jnz addition_loop 
 
     #default argument back to c is %eax
     ret

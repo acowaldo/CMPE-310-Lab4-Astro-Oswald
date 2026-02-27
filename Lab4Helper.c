@@ -1,4 +1,5 @@
 #include <stdio.h> 
+#include <string.h>
 extern unsigned int total_sum;
 extern unsigned int array[]; 
 
@@ -6,13 +7,14 @@ extern int add_ints(int);
 
 int main()
 {
-    //string fileName; 
+    char filename[100]; 
     printf("Enter the file name (with .txt)"); 
+    scanf("%s", filename);
 
     // Ask for user text file input
     //then try and open that file
     FILE* filePtr; 
-    filePtr = fopen("integers.txt", "r"); 
+    filePtr = fopen(filename, "r"); 
 
     if (filePtr == NULL) {
         printf("File DNE"); 
